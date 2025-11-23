@@ -116,14 +116,14 @@ ${results.atsSummaryRewrite}
       </div>
 
       {/* Missing Skills - Highlighted */}
-      {results.missingSkills.length > 0 && (
+      {results.missingSkills.length > 0 ? (
         <div className="card border-2 border-red-200 bg-red-50">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-xl font-bold text-red-800 flex items-center gap-2">
               <span className="w-8 h-8 bg-red-200 rounded-lg flex items-center justify-center">
                 ⚠️
               </span>
-              Missing Skills
+              Missing Required Skills
             </h3>
             <CopyButton 
               onClick={() => copyToClipboard(results.missingSkills.join(', '), 'missing')}
@@ -131,7 +131,8 @@ ${results.atsSummaryRewrite}
             />
           </div>
           <p className="text-sm text-red-700 mb-3">
-            These skills are required for the job but not found in your resume
+            These are <strong>required</strong> skills from the job description that are not found in your resume. 
+            Note: If a job requires "at least one of X, Y, or Z" and you have one, that requirement is considered met.
           </p>
           <div className="flex flex-wrap gap-2">
             {results.missingSkills.map((skill, index) => (
@@ -139,6 +140,20 @@ ${results.atsSummaryRewrite}
                 {skill}
               </span>
             ))}
+          </div>
+        </div>
+      ) : (
+        <div className="card border-2 border-green-200 bg-green-50">
+          <div className="flex items-center gap-3">
+            <span className="w-12 h-12 bg-green-200 rounded-lg flex items-center justify-center text-2xl">
+              🎉
+            </span>
+            <div>
+              <h3 className="text-xl font-bold text-green-800">All Required Skills Present!</h3>
+              <p className="text-sm text-green-700">
+                Your resume meets all the required qualifications for this position.
+              </p>
+            </div>
           </div>
         </div>
       )}
@@ -196,10 +211,27 @@ ${results.atsSummaryRewrite}
             section="recommendations"
           />
         </div>
-        <div className="prose prose-slate max-w-none">
-          <p className="text-slate-700 whitespace-pre-wrap leading-relaxed">
-            {results.recommendations}
-          </p>
+        <div className="space-y-3">
+          {results.recommendations.split(/(?=\d+\.)/g).filter(line => line.trim()).map((rec, index) => {
+            const trimmed = rec.trim();
+            const match = trimmed.match(/^(\d+)\.\s*(.*)/s);
+            
+            if (match) {
+              const [, number, content] = match;
+              return (
+                <div key={index} className="flex items-start gap-3 bg-blue-50 p-4 rounded-lg border border-blue-200">
+                  <span className="flex-shrink-0 w-7 h-7 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold">
+                    {number}
+                  </span>
+                  <p className="text-slate-700 leading-relaxed flex-1">
+                    {content.trim()}
+                  </p>
+                </div>
+              );
+            }
+            
+            return null;
+          }).filter(Boolean)}
         </div>
       </div>
 

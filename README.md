@@ -1,22 +1,22 @@
-# 🚀 AI Resume Analyzer
+# 🚀 ResumeInsight AI
 
 An intelligent web application that analyzes resumes against job descriptions using OpenAI's GPT-4. Get instant feedback on your resume, identify skill gaps, and receive actionable recommendations to improve your chances of landing your dream job.
 
 ![Stack](https://img.shields.io/badge/Stack-MERN-green)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
-## ✨ Features
+## Features
 
-- 📄 **Multiple Input Methods**: Upload PDF resumes or paste text directly
-- 🤖 **AI-Powered Analysis**: Uses OpenAI GPT-4 for intelligent resume evaluation
-- 🎯 **Skill Gap Detection**: Identifies missing skills compared to job requirements
-- 💪 **Strengths & Weaknesses**: Detailed analysis of your resume's strong and weak points
-- 💡 **Actionable Recommendations**: Get specific steps to improve your resume
-- ✍️ **ATS-Optimized Summary**: AI-generated resume summary optimized for Applicant Tracking Systems
-- 📋 **One-Click Copy**: Copy all suggestions with a single click
-- 🎨 **Modern UI**: Beautiful, responsive design with Tailwind CSS
+-  **Multiple Input Methods**: Upload PDF resumes or paste text directly
+-  **AI-Powered Analysis**: Uses OpenAI GPT-4 for intelligent resume evaluation
+-  **Skill Gap Detection**: Identifies missing skills compared to job requirements
+-  **Strengths & Weaknesses**: Detailed analysis of your resume's strong and weak points
+-  **Actionable Recommendations**: Get specific steps to improve your resume
+-  **ATS-Optimized Summary**: AI-generated resume summary optimized for Applicant Tracking Systems
+-  **One-Click Copy**: Copy all suggestions with a single click
+-  **Modern UI**: Beautiful, responsive design with Tailwind CSS
 
-## 🏗️ Tech Stack
+##  Tech Stack
 
 ### Backend
 - **Node.js** + **Express**: RESTful API server
@@ -29,7 +29,7 @@ An intelligent web application that analyzes resumes against job descriptions us
 - **Tailwind CSS**: Modern, responsive styling
 - **Fetch API**: Backend communication
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 ai-resume-analyzer/
@@ -65,7 +65,7 @@ ai-resume-analyzer/
 └── README.md
 ```
 
-## 🚦 Getting Started
+##  Getting Started
 
 ### Prerequisites
 
@@ -122,7 +122,7 @@ ai-resume-analyzer/
    ```
    App opens at `http://localhost:3000`
 
-## 🎯 How to Use
+##  How to Use
 
 1. **Input Your Resume**
    - Choose between uploading a PDF or pasting text
@@ -149,7 +149,7 @@ ai-resume-analyzer/
    - Use individual copy buttons for specific sections
    - Or click "Copy All Suggestions" for everything
 
-## 📡 API Endpoints
+##  API Endpoints
 
 ### `GET /api/health`
 Health check endpoint
@@ -195,7 +195,7 @@ FormData {
 }
 ```
 
-## 🔧 Configuration
+##  Configuration
 
 ### Backend Environment Variables
 
@@ -214,7 +214,7 @@ The frontend is configured to proxy API requests to `http://localhost:5000`. Thi
 }
 ```
 
-## 🎨 Customization
+##  Customization
 
 ### Styling
 - All styles use Tailwind CSS
@@ -235,7 +235,7 @@ The frontend is configured to proxy API requests to `http://localhost:5000`. Thi
   limits: { fileSize: 5 * 1024 * 1024 }
   ```
 
-## 🐛 Troubleshooting
+##  Troubleshooting
 
 ### Common Issues
 
@@ -257,20 +257,20 @@ The frontend is configured to proxy API requests to `http://localhost:5000`. Thi
 - Ensure backend is running on port 5000
 - Check `proxy` setting in `frontend/package.json`
 
-## 📊 Performance
+##  Performance
 
 - **Analysis Time**: 10-30 seconds (depends on OpenAI API)
 - **File Size Limit**: 5MB for PDFs
 - **Text Length**: Minimum 50 characters for resume and job description
 
-## 🔒 Security & Privacy
+##  Security & Privacy
 
 - Resume data is sent to OpenAI for processing
 - No data is stored in a database
 - Files are temporarily stored in memory only
 - HTTPS recommended for production deployments
 
-## 🚀 Production Deployment
+##  Production Deployment
 
 ### Backend
 1. Set environment variables on your hosting platform
@@ -290,17 +290,21 @@ The frontend is configured to proxy API requests to `http://localhost:5000`. Thi
 - **Backend**: Heroku, Railway, Render, AWS EC2
 - **Frontend**: Vercel, Netlify, AWS S3 + CloudFront
 
-## 📝 License
+##  License
 
 MIT License - feel free to use this project for personal or commercial purposes.
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
-## 📧 Support
+##  Support
 
 For issues or questions, please open an issue on GitHub.
+
+## 👤 Author
+
+Created by [tg769](https://github.com/tg769)
 
 ---
 
